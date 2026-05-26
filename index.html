@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gael — O Último Guerreiro</title>
+  <meta name="description" content="A história épica de Gael, o guerreiro que perdeu tudo e salvou um mundo.">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold:      #c9a84c;
+      --ink:       #e8dcc8;
+      --bg-dark:   #0a0a0a;
+      --bg-page:   #0f0f0f;
+      --bg-alt:    #111010;
+      --blood-lite:#cc4444;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--ink);
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-size: 17px;
+      line-height: 1.9;
+      overflow-x: hidden;
+    }
+
+    /* ── CAPA ── */
+    #cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at 50% 40%, #2a1000 0%, #000 75%);
+      text-align: center;
+      padding: 60px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    #cover::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg,   transparent, transparent 60px, rgba(201,168,76,0.03) 61px),
+        repeating-linear-gradient(90deg,  transparent, transparent 60px, rgba(201,168,76,0.03) 61px);
+    }
+    .sword-icon { position: relative; z-index: 1; width: 80px; opacity: 0.85; margin-bottom: 10px; }
+    #cover h1 {
+      position: relative; z-index: 1;
+      font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', serif;
+      font-size: clamp(3.5rem, 12vw, 7.5rem);
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 10px;
+      text-shadow: 0 0 60px rgba(201,168,76,0.5), 0 4px 16px #000;
+      margin-top: 6px;
+    }
+    #cover .rule {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; gap: 14px;
+      margin: 14px auto;
+      width: min(360px, 88vw);
+    }
+    #cover .rule span { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold)); }
+    #cover .rule span:last-child { background: linear-gradient(to left, transparent, var(--gold)); }
+    #cover .rule em { color: var(--gold); font-style: normal; font-size: 1.3rem; }
+    #cover .subtitle-line {
+      position: relative; z-index: 1;
+      font-family: 'Palatino Linotype', Palatino, serif;
+      font-size: clamp(0.85rem, 2.5vw, 1.15rem);
+      color: #c8a86a; letter-spacing: 7px; text-transform: uppercase;
+    }
+    #cover .tagline { position: relative; z-index: 1; font-style: italic; font-size: 1rem; color: #888; margin-top: 18px; }
+    .cover-frame {
+      position: relative; z-index: 1;
+      border: 1px solid rgba(201,168,76,0.25);
+      padding: 48px 40px;
+      margin: 30px auto 0;
+      width: min(480px, 92vw);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .cover-frame::before, .cover-frame::after { content: '✦'; position: absolute; color: var(--gold); font-size: 1rem; opacity: 0.5; }
+    .cover-frame::before { top: -10px; left: -10px; }
+    .cover-frame::after  { bottom: -10px; right: -10px; }
+
+    /* ── DIVISOR ── */
+    .divider { width: 200px; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 14px auto; }
+    .divider-blood { background: linear-gradient(to right, transparent, var(--blood-lite), transparent); }
+
+    /* ── ÍNDICE ── */
+    #toc { background: #0c0c0c; padding: 56px 28px; border-bottom: 1px solid #1a1a1a; max-width: 820px; margin: 0 auto; }
+    #toc h2 { font-family: 'Palatino Linotype', Palatino, serif; color: var(--gold); font-size: 1.3rem; letter-spacing: 5px; text-transform: uppercase; text-align: center; margin-bottom: 6px; }
+    #toc .divider { margin-bottom: 30px; }
+    #toc ol { list-style: none; column-count: 2; column-gap: 32px; }
+    #toc ol li { padding: 6px 0; border-bottom: 1px solid #1e1e1e; font-size: 0.9rem; color: #aaa; }
+    #toc ol li a { color: #aaa; text-decoration: none; }
+    #toc ol li a:hover { color: var(--gold); }
+    #toc ol li span { color: var(--gold); font-size: 0.78rem; margin-right: 8px; }
+    @media (max-width: 540px) { #toc ol { column-count: 1; } }
+
+    /* ── PÁGINAS ── */
+    .page { max-width: 820px; margin: 0 auto; padding: 64px 28px 56px; border-bottom: 1px solid #1a1a1a; }
+    .page:nth-child(odd)  { background: var(--bg-page); }
+    .page:nth-child(even) { background: var(--bg-alt); }
+    .page-number { font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); opacity: 0.55; margin-bottom: 4px; font-family: 'Palatino Linotype', Palatino, serif; }
+    .page-title { font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', serif; font-size: clamp(1.5rem, 4.5vw, 2.2rem); font-weight: bold; color: var(--gold); line-height: 1.25; margin-bottom: 4px; }
+    .page .divider { margin: 12px 0 32px; width: 160px; }
+    .chapter-ornament { text-align: center; color: var(--gold); opacity: 0.4; font-size: 1.2rem; letter-spacing: 8px; margin: 32px 0 28px; }
+    .page p { font-size: clamp(0.97rem, 2.4vw, 1.1rem); line-height: 2; color: var(--ink); margin-bottom: 20px; text-align: justify; hyphens: auto; }
+    .page p.first::first-letter { font-family: 'Palatino Linotype', Palatino, serif; font-size: 4.2rem; font-weight: 900; color: var(--gold); float: left; line-height: 0.78; margin: 10px 12px 0 0; text-shadow: 0 0 18px rgba(201,168,76,0.45); }
+    .quote { border-left: 3px solid var(--gold); padding: 16px 22px; margin: 28px 0; background: rgba(201,168,76,0.05); border-radius: 0 8px 8px 0; font-style: italic; color: #d4c49a; font-size: 1.05rem; line-height: 1.85; }
+
+    /* ── FINAL TRÁGICO ── */
+    .page.final { background: radial-gradient(ellipse at center, #180400 0%, #080808 70%) !important; }
+    .page.final .page-title { color: var(--blood-lite); }
+    .page.final .divider { background: linear-gradient(to right, transparent, var(--blood-lite), transparent); }
+    .page.final p.first::first-letter { color: var(--blood-lite); }
+    .page.final .quote { border-left-color: var(--blood-lite); color: #d4a0a0; }
+    .page.final .chapter-ornament { color: var(--blood-lite); }
+
+    /* ── EPITÁFIO ── */
+    #epitaph { background: #000; text-align: center; padding: 80px 28px 90px; }
+    .epitaph-emblem { width: 60px; opacity: 0.55; margin: 0 auto 28px; display: block; }
+    #epitaph h3 { font-family: 'Palatino Linotype', Palatino, serif; letter-spacing: 6px; font-size: 1.2rem; color: #777; margin-bottom: 24px; text-transform: uppercase; }
+    #epitaph blockquote { font-style: italic; font-size: clamp(1rem, 2.5vw, 1.2rem); color: var(--gold); max-width: 500px; margin: 0 auto 12px; line-height: 1.9; }
+    #epitaph .attribution { font-size: 0.88rem; color: #555; font-style: italic; margin-top: 12px; margin-bottom: 48px; }
+    #epitaph .fim { font-family: 'Palatino Linotype', Palatino, serif; font-size: 1.8rem; letter-spacing: 12px; color: #333; }
+  </style>
+</head>
+<body>
+
+<!-- CAPA -->
+<section id="cover">
+  <div class="cover-frame">
+    <svg class="sword-icon" viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="37" y="0" width="6" height="140" rx="3" fill="#c9a84c"/>
+      <polygon points="40,140 30,160 40,155 50,160" fill="#c9a84c"/>
+      <rect x="10" y="145" width="60" height="8" rx="4" fill="#9a7a38"/>
+      <rect x="37" y="155" width="6" height="40" rx="3" fill="#7a5a28"/>
+      <rect x="34" y="188" width="12" height="8" rx="4" fill="#9a7a38"/>
+    </svg>
+    <h1>GAEL</h1>
+    <div class="rule"><span></span><em>✦</em><span></span></div>
+    <p class="subtitle-line">O Último Guerreiro</p>
+    <p class="tagline">Uma história de coragem, sacrifício e amor eterno</p>
+  </div>
+</section>
+
+<!-- ÍNDICE -->
+<nav id="toc">
+  <h2>Índice</h2>
+  <div class="divider"></div>
+  <ol>
+    <li><a href="#p1"><span>01</span>O Mundo de Eirath</a></li>
+    <li><a href="#p2"><span>02</span>A Criança dos Campos</a></li>
+    <li><a href="#p3"><span>03</span>As Cinzas de Verath</a></li>
+    <li><a href="#p4"><span>04</span>O Velho que Carregava Cicatrizes</a></li>
+    <li><a href="#p5"><span>05</span>Forjado no Aço e no Suor</a></li>
+    <li><a href="#p6"><span>06</span>O Guerreiro de Olhos de Tempestade</a></li>
+    <li><a href="#p7"><span>07</span>A Irmandade das Lâminas</a></li>
+    <li><a href="#p8"><span>08</span>Sable — A Voz no Escuro</a></li>
+    <li><a href="#p9"><span>09</span>Sangue em Cressa</a></li>
+    <li><a href="#p10"><span>10</span>Nomes que o Vento Carrega</a></li>
+    <li><a href="#p11"><span>11</span>A Serpente nos Próprios Dentes</a></li>
+    <li><a href="#p12"><span>12</span>Palavras que Movem Reis</a></li>
+    <li><a href="#p13"><span>13</span>O Cheiro de Casa</a></li>
+    <li><a href="#p14"><span>14</span>O que Cresce no Meio do Inverno</a></li>
+    <li><a href="#p15"><span>15</span>A Boca do Dragão</a></li>
+    <li><a href="#p16"><span>16</span>O Labirinto de Pedra</a></li>
+    <li><a href="#p17"><span>17</span>O Homem Por Trás do Monstro</a></li>
+    <li><a href="#p18"><span>18</span>Aço Contra Aço</a></li>
+    <li><a href="#p19"><span>19</span>O Que a Vitória Custa</a></li>
+    <li><a href="#p20"><span>20</span>O Primeiro Dia Livre</a></li>
+    <li><a href="#p21"><span>21</span>A Estrada de Volta</a></li>
+    <li><a href="#p22"><span>22</span>O Menino que Voltou</a></li>
+    <li><a href="#p23"><span>23</span>O que se Passa Adiante</a></li>
+  </ol>
+</nav>
+
+<!-- P1 -->
+<article class="page" id="p1">
+  <p class="page-number">Página 1</p>
+  <h2 class="page-title">O Mundo de Eirath</h2>
+  <div class="divider"></div>
+  <p class="first">Havia um mundo antes do silêncio. Um mundo onde os rios cantavam ao amanhecer, onde as montanhas de Eirath tocavam as nuvens como dedos gigantes apontando para os deuses. Era um lugar cheio de cor, cheio de vida, cheio de histórias que os avós contavam ao redor de fogueiras que nunca se apagavam.</p>
+  <p>Mas esse mundo estava morrendo. Aos poucos, como uma vela no vento, a escuridão avançava de leste para oeste, devorando florestas, cidades e sonhos. Os campos verdes se tornavam cinza. Os rios perdiam sua voz. E o povo de Eirath, que antes dançava sob o céu estrelado, aprendia um novo idioma — o idioma do medo.</p>
+  <p>No centro de tudo isso, numa aldeia pequena chamada Verath, nasceu um menino com olhos da cor da tempestade — cinza-azulados, profundos como o oceano antes da chuva. Seu pai o segurou nos braços, olhou para aquele rosto e disse apenas uma palavra:</p>
+  <div class="quote">"Gael. Que esse nome carregue o peso de tudo que ainda vai vir."</div>
+  <p>E veio. Oh, como veio.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P2 -->
+<article class="page" id="p2">
+  <p class="page-number">Página 2</p>
+  <h2 class="page-title">A Criança dos Campos</h2>
+  <div class="divider"></div>
+  <p class="first">Gael cresceu entre os campos de trigo dourado de Verath, correndo descalço por entre os espigões que faziam cócegas em suas pernas. Era um menino comum em muitos aspectos — sujo, barulhento, sempre com o joelho ralado de alguma queda que invariavelmente era culpa de alguém que ele chamava de inimigo naquele momento.</p>
+  <p>Mas havia algo diferente nele. Quando os outros meninos brigavam por pirulitos ou pelo melhor lugar na fogueira, Gael ficava quieto, observando. Seus olhos percorriam o horizonte como se procurassem algo que ainda não tinha nome. Sua mãe, Lyra, dizia que ele havia nascido com uma saudade de algo que nunca viveu.</p>
+  <p>Aos sete anos, Gael encontrou um filhote de lobo cinza preso numa armadilha no bosque próximo à aldeia. Em vez de buscar ajuda, ele próprio soltou o animal — e foi mordido três vezes no processo. Voltou para casa com a mão enfaixada num pano sujo, mas com um sorriso enorme no rosto. O lobo tinha ido embora. Isso era suficiente.</p>
+  <div class="quote">"Por que fez isso, Gael?" perguntou sua mãe, limpando o sangue. "Porque ele tinha medo," disse o menino. "E o medo não combina com ninguém que nasceu livre."</div>
+  <p>Lyra olhou para o filho naquele momento e soube, com a clareza que só as mães têm, que aquele menino não ficaria em Verath para sempre.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P3 -->
+<article class="page" id="p3">
+  <p class="page-number">Página 3</p>
+  <h2 class="page-title">As Cinzas de Verath</h2>
+  <div class="divider"></div>
+  <p class="first">Gael tinha doze anos quando a Sombra chegou a Verath. Não veio anunciada por trovões ou pela magia épica que os bardos cantavam. Veio como uma fumaça — silenciosa, rasteira, inodora até que era tarde demais.</p>
+  <p>Os servos do Senhor Morvan — um conquistador que havia dobrado seis reinos ao norte — chegaram ao meio-dia com tochas e ordens. A aldeia recusou pagar tributo. O preço foi pago de outro jeito.</p>
+  <p>Gael estava no rio quando viu as chamas. Correu descalço pela terra seca, os pés sangrando nas pedras. Quando chegou à sua casa, apenas as paredes ainda estavam de pé. Seu pai, Eron, um ferreiro de mãos enormes que nunca havia levantado a voz para o filho, estava caído na entrada, a espada curta ainda na mão — uma espada que nunca conseguiu usar a tempo.</p>
+  <p>Gael não chorou naquele momento. Não conseguiu. Ficou ajoelhado na terra queimada, segurando a mão do pai, olhando para aquelas chamas que dançavam como se comemorassem algo.</p>
+  <div class="quote">Sua mãe encontrou-o horas depois, no escuro, ainda no mesmo lugar. "Ele não foi embora," o menino disse baixinho. "Eu ainda posso sentir a mão dele."</div>
+  <p>Lyra sobreviveu. Dos duzentos moradores de Verath, quarenta e três sobreviveram. Gael os contou um por um, como se precisasse de um número para entender o que havia perdido.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P4 -->
+<article class="page" id="p4">
+  <p class="page-number">Página 4</p>
+  <h2 class="page-title">O Velho que Carregava Cicatrizes</h2>
+  <div class="divider"></div>
+  <p class="first">Três dias depois do incêndio, um velho apareceu nas ruínas de Verath. Caminhava com uma bengala que era, na verdade, uma espada de haste curta, e sua capa cinza estava remendada em pelo menos onze lugares diferentes. Ele se chamava Kael — Kael de Nenhum Lugar, como ele mesmo se apresentava.</p>
+  <p>Era um guerreiro aposentado. Ou assim dizia. Suas mãos, porém, contavam uma história diferente — calejadas como madeira de lei, com uma firmeza que os anos não haviam conseguido roubar. Ele havia servido três reis, sobrevivido a duas guerras e, por escolha própria, desaparecido do mundo quando decidiu que o mundo não merecia mais dele.</p>
+  <p>Kael olhou para Gael da mesma forma que um ferreiro olha para um pedaço bruto de aço — procurando o que poderia se tornar, não o que era.</p>
+  <div class="quote">"Você quer vingança," disse o velho, sem pergunta no tom. Gael não respondeu. "Tudo bem," continuou Kael. "Vingança é um bom ponto de partida. Mas nunca é um bom destino."</div>
+  <p>Gael o seguiu quando o velho foi embora dois dias depois. Não pediu permissão, não se despediu. Sua mãe o viu sair pela manhã e apenas disse: "Volte inteiro. Não precisa voltar vitorioso — só inteiro."</p>
+  <p>Foram as últimas palavras que ele ouviu dela por cinco anos.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P5 -->
+<article class="page" id="p5">
+  <p class="page-number">Página 5</p>
+  <h2 class="page-title">Forjado no Aço e no Suor</h2>
+  <div class="divider"></div>
+  <p class="first">O treinamento com Kael não tinha nada de épico. Era cansativo, doloroso e, na maioria das vezes, humilhante. O velho acordava Gael antes do sol, quando o céu ainda tinha aquela cor de ferimento antigo — roxo e azul —, e mandava correr até a pedreira a três léguas de distância.</p>
+  <p>No primeiro mês, Gael chegou vomitando todo dia. No segundo mês, chegou tropeçando. No terceiro, chegou respirando forte mas de pé. No quarto, Kael parou de contar os passos e começou a jogar pedras no caminho.</p>
+  <p>A espada veio depois. Kael entregou a Gael não uma lâmina elegante de guerreiro, mas um pedaço de ferro trabalhado — pesado, sem ornamento, sem nome. "Uma espada só ganha nome depois que provou seu valor," disse o velho. "Assim como um guerreiro."</p>
+  <p>Gael aprendeu que lutar não era sobre força — era sobre equilíbrio. Sobre ler o corpo do adversário antes que ele soubesse o que iria fazer. Sobre respirar no momento certo e deixar o silêncio ser uma arma tanto quanto o aço.</p>
+  <div class="quote">"A espada é apenas uma extensão da sua intenção," disse Kael num entardecer. "Um homem com ódio no coração empunha uma arma. Um guerreiro com propósito empunha um ideal."</div>
+  <p>Aos dezesseis anos, Gael bateu Kael em combate pela primeira vez. O velho caiu de costas na lama, olhou para o céu por um longo segundo, depois riu — uma risada rouca que fez os pássaros voarem dos galhos próximos. "Finalmente. Agora podemos começar de verdade."</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P6 -->
+<article class="page" id="p6">
+  <p class="page-number">Página 6</p>
+  <h2 class="page-title">O Guerreiro de Olhos de Tempestade</h2>
+  <div class="divider"></div>
+  <p class="first">Aos dezoito anos, Gael havia se tornado algo que poucos conseguem ser — não apenas um lutador habilidoso, mas um guerreiro com alma. Alto, de ombros largos que carregavam cinco anos de treinamento, seus olhos cinza-azulados ainda tinham aquela profundidade de criança que o velho Kael dizia ser o mais perigoso de tudo nele.</p>
+  <p>Ele portava agora uma espada longa de aço escuro, com o cabo enrolado em couro vermelho-sangue. Sem enfeites. Sem gravuras. Simples e letal como a verdade.</p>
+  <p>Kael o chamou de "Gael Cinzeiro" — não por seu passado em Verath, mas pela cor de seus olhos e pela maneira como ele se movia: suave como a fumaça, imprevisível como o fogo que a gerava.</p>
+  <p>Mas o mundo não ficou esperando por Gael crescer. O Senhor Morvan havia expandido seu domínio para quatorze reinos. Suas tropas marchavam com a regularidade das marés — implacáveis, sem misericórdia. As estradas estavam cheias de refugiados. Os bardos pararam de cantar histórias de esperança porque esperança havia se tornado luxo.</p>
+  <div class="quote">"É hora de você ir," disse Kael numa manhã. "Não para se vingar. Para servir o que ainda pode ser salvo."</div>
+  <p>Gael olhou para o mapa, depois para o velho. "E você?" Kael sorriu, aquela expressão cansada e quente ao mesmo tempo. "Eu já fiz a minha parte, menino. Agora é a sua vez."</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P7 -->
+<article class="page" id="p7">
+  <p class="page-number">Página 7</p>
+  <h2 class="page-title">A Irmandade das Lâminas</h2>
+  <div class="divider"></div>
+  <p class="first">No coração das Montanhas de Vesk, onde o vento cortava como navalha e a neve nunca derretia completamente, Gael encontrou a Ordem dos Cinzeiros — um grupo de guerreiros que, como ele, tinham perdido tudo para o avanço de Morvan e escolheram transformar a perda em propósito.</p>
+  <p>Eram doze, ao todo. Doze histórias de destruição transformadas em doze razões para lutar. Havia Soren, um ex-general do norte cujo rei havia sido assassinado. Havia Mira, uma arqueira que havia perdido a irmã gêmea numa batalha que nunca deveria ter acontecido. E havia Edric, um homem enorme que antes era carpinteiro e que agora carregava um machado de batalha com o mesmo cuidado que antes usara para trabalhar a madeira.</p>
+  <p>Gael chegou sem recomendação, sem título, sem história para contar além da sua. Soren olhou para ele por um longo momento antes de falar: "O que você tem para oferecer?"</p>
+  <div class="quote">Gael respondeu sem hesitar: "Nada que você precise. Tudo que falta."</div>
+  <p>Soren riu. Mira ergueu uma sobrancelha. Edric acenou com a cabeça como se tivesse acabado de ouvir a resposta correta para uma pergunta que levava anos fazendo. Gael era o décimo terceiro Cinzeiro — e a sorte do número treze dependia inteiramente de quem o carregava.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P8 -->
+<article class="page" id="p8">
+  <p class="page-number">Página 8</p>
+  <h2 class="page-title">Sable — A Voz no Escuro</h2>
+  <div class="divider"></div>
+  <p class="first">Foi numa missão de reconhecimento ao sul que Gael conheceu Sable. Não da forma que os bardos cantariam — não houve trovão, não houve olhares que se cruzaram por sobre a multidão. Houve, isso sim, uma faca no seu pescoço e uma voz calma dizendo: "Dê um motivo para eu não cortar sua garganta agora."</p>
+  <p>Sable era espiã — ou havia sido, antes de sua rede de informantes ser descoberta e liquidada pelos homens de Morvan. Ela sobreviveu porque era a melhor nisso que fazia, e porque sobreviver era, até então, sua única razão de ser.</p>
+  <p>Tinha cabelos negros cortados rentes ao pescoço, olhos cor de âmbar que sempre pareciam calcular distâncias, e uma frieza que Gael reconheceu imediatamente — não como crueldade, mas como armadura. A mesma armadura que ele mesmo havia construído por dentro ao longo dos anos.</p>
+  <div class="quote">"Você vai me matar," disse Gael com aquela calma irritante que Sable aprenderia a amar. "Ou vai nos ouvir. Um desses vai mudar alguma coisa. O outro, não."</div>
+  <p>A faca desceu devagar. "Você tem cinco minutos," disse ela. Gael falou por uma hora. Quando terminou, Sable ficou quieta por tanto tempo que ele pensou que havia adormecido. Então ela disse: "Eu sei onde fica o acampamento principal de Morvan."</p>
+  <p>Não era amor. Ainda não. Era o reconhecimento de duas pessoas que haviam aprendido que confiar é o ato mais corajoso que um ser humano pode realizar.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P9 -->
+<article class="page" id="p9">
+  <p class="page-number">Página 9</p>
+  <h2 class="page-title">Sangue em Cressa</h2>
+  <div class="divider"></div>
+  <p class="first">A primeira grande batalha de Gael como líder dos Cinzeiros foi em Cressa — uma cidade portuária que Morvan queria transformar em base naval. Trezentos contra dois mil. As probabilidades eram exatamente tão ruins quanto pareciam.</p>
+  <p>O plano era de Sable: não uma batalha frontal, mas sabotagem cirúrgica. Os barcos de guerra foram incendiados antes do amanhecer. Os armazéns de suprimentos, destruídos. As rotas de comunicação, cortadas.</p>
+  <p>Mas alguém traiu. Sempre alguém trai.</p>
+  <p>Quando o sol nasceu, os Cinzeiros estavam cercados na praça central de Cressa. Gael ficou de pé diante dos seus companheiros e olhou para as trezentas lanças apontadas para eles. O general de Morvan sorriu como quem saboreia uma vitória fácil.</p>
+  <div class="quote">"Coloquem as armas no chão," disse o general, "e morrerão rápido." Gael olhou para Soren à sua direita, depois para Edric à sua esquerda. Sorriu. "Vão lamentar ter chegado tão cedo."</div>
+  <p>O que aconteceu a seguir entrou para as histórias que os sobreviventes contariam por décadas: doze guerreiros que não cederam uma polegada de Cressa sem cobrarem preço alto. A batalha durou três horas. Quando terminou, seis dos doze Cinzeiros ainda estavam de pé — e Cressa continuava livre. Gael era um dos seis.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P10 -->
+<article class="page" id="p10">
+  <p class="page-number">Página 10</p>
+  <h2 class="page-title">Nomes que o Vento Carrega</h2>
+  <div class="divider"></div>
+  <p class="first">Enterraram os seis na colina que dava para o porto de Cressa. Sem cerimônia elaborada, sem discursos longos. Apenas o som do vento carregando o sal do mar e os nomes ditos em voz alta — porque os nomes precisavam ser ditos, ou era como se nunca tivessem existido.</p>
+  <p>Hadrik. O jovem de dezessete anos que havia se juntado aos Cinzeiros mentindo a própria idade, e que morreu protegendo Edric de uma lança que não era destinada a ele. Thera, que havia sido curandeira antes de ser guerreira, e que morreu curando o ombro de Soren enquanto ela própria sangrava. E Bren, Nila, Corik e Sven — cada um com uma história que Gael havia memorizado como um mapa de rotas que nunca deveria esquecer.</p>
+  <p>Sable o encontrou sozinho na colina, muito depois de os outros terem descido. Não disse nada. Ficou ao lado dele até que a lua subiu alta o suficiente para iluminar as pedras.</p>
+  <div class="quote">"Eu os conheço todos," disse Gael por fim, a voz baixa. "Conheço o que perderam antes de me encontrar. Mas agora perdi eles também." Sable levou um momento. "É por isso que você não pode parar. Porque eles não podem continuar por você."</div>
+  <p>Gael gravou cada nome na madeira com a ponta da faca. Depois a guardou e desceu a colina sem olhar para trás — não porque não se importava, mas porque às vezes a única forma de honrar os mortos é continuar vivendo com o peso deles.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P11 -->
+<article class="page" id="p11">
+  <p class="page-number">Página 11</p>
+  <h2 class="page-title">A Serpente nos Próprios Dentes</h2>
+  <div class="divider"></div>
+  <p class="first">Três meses depois de Cressa, Sable descobriu o traidor. Era o informante que havia alimentado os Cinzeiros com as rotas de patrulha erradas — um mercador de Cressa chamado Daven que havia vendido a localização deles por ouro suficiente para escapar para o sul.</p>
+  <p>Mas a descoberta revelou algo pior: havia mais. Havia uma rede. Morvan não era apenas um conquistador com exércitos — era um arquiteto da paranoia, que plantava espiões dentro de toda resistência que encontrava, como vermes dentro de uma maçã que parecia perfeita por fora.</p>
+  <p>Sable mostrou a Gael o que havia encontrado — documentos, rotas de comunicação, nomes em cifra — e ambos perceberam que o problema era maior do que poucos guerreiros podiam resolver. Precisavam de aliados. De reinos. Precisavam construir algo que a resistência raramente conseguia: confiança entre os que tinham razão de confiar em ninguém.</p>
+  <div class="quote">"Você vai ter que falar com os reis," disse Sable. Gael franziu o cenho. "Não sou diplomata." "Eu sei. É por isso que vai funcionar — eles já tiveram diplomatas calculistas demais. Querem alguém que diga a verdade, mesmo que doa."</div>
+  <p>Gael partiu para a Grande Assembleia de Vesk sozinho, carregando sua espada, o mapa velho que Kael lhe dera, e uma lista de nomes — os nomes dos que havia perdido — costurada no interior da sua capa.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P12 -->
+<article class="page" id="p12">
+  <p class="page-number">Página 12</p>
+  <h2 class="page-title">Palavras que Movem Reis</h2>
+  <div class="divider"></div>
+  <p class="first">O Grande Salão de Vesk era imponente da forma que só a arquitetura antiga sabe ser — pedras imensas que pareciam ter crescido do chão por vontade própria, colunas que tocavam um teto tão alto que as velas de lá de cima pareciam estrelas distantes. Ao redor da mesa central, seis reis ou seus representantes. Homens e mulheres acostumados a ser obedecidos.</p>
+  <p>Gael entrou sem anúncio formal, sem cerimônia. Caminhou até o centro da sala e ficou de pé — não se ajoelhou, não inclinou a cabeça mais do que era comum entre iguais. Isso, por si só, gerou murmúrios.</p>
+  <p>"Eu vim sem título e sem riqueza," disse ele. "Mas vim com algo que nenhum de vocês tem: a experiência de olhar para o olho de Morvan e sobreviver para contar. Ele não está conquistando reinos. Está construindo uma prisão. E a diferença é que, numa prisão, a última porta a fechar é a sua."</p>
+  <div class="quote">O Rei Aldric do Norte o interrompeu: "Por que deveríamos confiar em você?" Gael abriu a capa e mostrou a lista de nomes costurada no forro. "Porque esses são meus mortos. E eu não carrego nomes de estranhos."</div>
+  <p>Houve um silêncio que durou tanto que pareceu ter peso. Então a Rainha Dara do Leste se levantou: "Eu ouço." Um por um, os outros seis a seguiram. E pela primeira vez em uma geração, os reinos de Eirath começaram a pensar em uníssono.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+<!-- P13 -->
+<article class="page" id="p13">
+  <p class="page-number">Página 13</p>
+  <h2 class="page-title">O Cheiro de Casa</h2>
+  <div class="divider"></div>
+  <p class="first">No caminho de volta de Vesk, Gael fez um desvio. Não estava nos planos — havia urgência, havia estratégia a ser debatida. Mas quando chegou à bifurcação na estrada e o sinal à esquerda apontava para o norte, para Verath, os pés pararam antes que ele decidisse.</p>
+  <p>A aldeia havia sido reconstruída. Menor do que era antes, mais simples, mas reconstruída — como tudo que sobrevive ao fogo. As casas eram novas mas as faces eram as mesmas, apenas marcadas por seis anos de passagem que ninguém pediu.</p>
+  <p>Lyra o viu de longe. Ela não correu. Caminhou devagar até ele, colocou as mãos no rosto do filho e ficou olhando por um tempo que pareceu cruzar todos os seis anos de uma vez.</p>
+  <div class="quote">"Voltou inteiro," ela disse por fim. "Quase," Gael respondeu, pensando nos seis nomes costurados na capa. Ela entendeu sem precisar perguntar. "Quase sempre é suficiente."</div>
+  <p>Ficou apenas uma noite. Dormiu no mesmo quarto de criança que havia sobrevivido ao incêndio porque era o único cômodo de pedra da casa. No teto, ainda estava o risco que havia feito aos oito anos marcando a própria altura. Ele era agora muito mais alto do que aquele risco. Em mais de um sentido.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P14 -->
+<article class="page" id="p14">
+  <p class="page-number">Página 14</p>
+  <h2 class="page-title">O que Cresce no Meio do Inverno</h2>
+  <div class="divider"></div>
+  <p class="first">Havia uma coisa que Gael nunca havia planejado: o amor. Não porque não acreditasse nele — acreditava, da mesma forma que acreditava na gravidade, como algo inevitável e sem apelo. Mas amor no meio de uma guerra parecia, na teoria, irresponsável. Na prática, era inevitável.</p>
+  <p>Sable e ele tinham o tipo de relacionamento que só se forma quando duas pessoas se viram no pior e continuaram lá. Sem declarações dramáticas, sem flores — ela havia dito numa noite, rindo, que flores eram desperdício de espaço na mochila. Havia camaradagem, honestidade brutal, e aquela cumplicidade silenciosa de quem não precisa explicar o que o outro já sabe.</p>
+  <p>Numa noite em que o acampamento estava quieto e as estrelas eram excessivamente generosas com sua luz, Sable disse algo que ficou dentro de Gael como uma faca — não pela dor, mas pela precisão:</p>
+  <div class="quote">"Eu não preciso que você me proteja, Gael. Preciso que você volte."</div>
+  <p>Ele não respondeu imediatamente. Olhou para o céu por tanto tempo que ela pensou que havia adormecido. Então: "Vou tentar." Era a mais honesta das promessas. Sable entendeu que era a única que ele poderia fazer sem mentir, e que era suficiente.</p>
+  <p>Dormiram com as costas encostadas um no outro, como dois muros de um mesmo castelo — se apoiando, se protegendo, mais fortes juntos do que qualquer um seria sozinho.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P15 -->
+<article class="page" id="p15">
+  <p class="page-number">Página 15</p>
+  <h2 class="page-title">A Boca do Dragão</h2>
+  <div class="divider"></div>
+  <p class="first">A Fortaleza de Korrn ficava no topo de um penhasco que despencava trezentos metros direto no oceano. Era negra — não pela pedra usada, mas pelo tempo, pela fuligem de décadas de tochas e pela lenda que a envolvia como trepadeira. Dizia-se que ninguém havia entrado na Fortaleza de Korrn sem convite e saído vivo.</p>
+  <p>A coalizão havia reunido quatro mil guerreiros — o maior exército que Eirath havia visto em uma geração. Mas quatro mil guerreiros contra os muros de Korrn ainda era um problema de matemática complicado. A solução estava nos detalhes — e os detalhes eram tarefa de Sable.</p>
+  <p>Ela havia passado três meses infiltrada nas cozinhas da fortaleza. Os mapas internos que trouxe eram precisos ao centímetro. A guarda do torreão norte trocava a cada quatro horas. O aqueduto sul estava desprotegido. E Morvan dormia na torre leste, com apenas dois guardas na porta.</p>
+  <div class="quote">"É um suicídio," disse Soren, olhando para os mapas. "É uma chance," corrigiu Gael. "Que é diferente de uma certeza, mas é infinitamente melhor do que nenhuma."</div>
+  <p>O plano: o exército atacaria os portões pelo sul, criando caos suficiente para disfarçar um grupo de oito guerreiros entrando pelo aqueduto norte. Gael liderava os oito. Sable recusou ficar de fora. Soren também. Edric não foi convidado e foi assim mesmo.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P16 -->
+<article class="page" id="p16">
+  <p class="page-number">Página 16</p>
+  <h2 class="page-title">O Labirinto de Pedra</h2>
+  <div class="divider"></div>
+  <p class="first">A água do aqueduto estava gelada ao ponto de doer. Oito corpos se arrastando por um túnel que cheirava a musgo e ferro enferrujado, com a luz das tochas lá fora vazando pelas frestas como dedos amarelos procurando invasores. Gael contou cada passo, cada curva do percurso que Sable havia memorizado como se fosse uma canção.</p>
+  <p>Ao primeiro guarda, foi Sable — silenciosa como sua própria sombra, eficiente como sempre. Ao segundo, foi Soren. Ao terceiro e quarto, simultâneos no corredor do segundo andar, foi Gael e Edric — trabalhando lado a lado com a sincronicidade de quem lutou junto o suficiente para não precisar de sinais.</p>
+  <p>Subiram a torre leste em silêncio. Cada degrau era uma decisão irreversível, e Gael tinha consciência disso da forma como se tem consciência do próprio coração batendo — não a cada momento, mas nos momentos em que importa.</p>
+  <div class="quote">Antes de abrir a porta final, Sable colocou a mão no braço dele por um segundo. Sem palavras. Apenas o calor daquela mão, lembrando que havia algo além daquela porta que valia a pena proteger.</div>
+  <p>Gael abriu a porta. O quarto era grande e sombrio. Uma lareira apagada. Uma mesa coberta de mapas. E ao centro, de pé — não dormindo, nunca dormindo quando devia —, o Senhor Morvan os encarava com olhos negros que não continham surpresa nenhuma. "Eu sabia que você viria. Demorou mais do que eu esperava."</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P17 -->
+<article class="page" id="p17">
+  <p class="page-number">Página 17</p>
+  <h2 class="page-title">O Homem Por Trás do Monstro</h2>
+  <div class="divider"></div>
+  <p class="first">Morvan não era o monstro que as lendas pintavam. Era pior — era um homem. Um homem inteligente, de voz suave e raciocínio claro, que havia chegado à conclusão genuína de que a paz só vinha da ordem, e a ordem só era possível sob uma única mão.</p>
+  <p>"Você destruiu Verath," disse Gael. Não era uma acusação — era a primeira peça de uma conversa que havia ensaiado por seis anos. Morvan ergueu as mãos, um gesto quase de desculpas. "Sim. E quantas Veraths eu salvei das guerras internas que teriam acontecido sem minha intervenção?"</p>
+  <p>Era o argumento mais perigoso que existia — uma fração de verdade envenenada por uma lógica monstruosa. Gael reconheceu isso porque Kael havia o ensinado: os piores tiranos nunca acham que são tiranos.</p>
+  <div class="quote">"A diferença entre nós," disse Gael, "é que eu nunca decidi por alguém o preço que deviam pagar pela minha visão de paz. Cada pessoa que seguiu os Cinzeiros, seguiu por escolha."</div>
+  <p>Morvan olhou para ele por um longo momento. Algo passou por aqueles olhos negros — não arrependimento, mas o reconhecimento de que estava olhando para alguém que não iria ceder. "Então vamos terminar isso," disse Morvan, sacando a espada.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P18 -->
+<article class="page" id="p18">
+  <p class="page-number">Página 18</p>
+  <h2 class="page-title">Aço Contra Aço</h2>
+  <div class="divider"></div>
+  <p class="first">Gael mandou os outros para fora com um olhar. Sable hesitou — a hesitação de alguém que sabe que não deveria hesitar, mas hesita assim mesmo porque é humana. Depois saiu. Soren foi o último a fechar a porta, e Gael ouviu do lado de fora o barulho surdo das mãos do velho general na madeira, como uma bênção através de um muro.</p>
+  <p>Morvan era formidável. Anos de conquista significavam habilidade com a lâmina cultivada com o cuidado que outros dedicam a livros e música. Era rápido, preciso, e lutava com aquela economia de movimentos que só os verdadeiramente experientes dominam.</p>
+  <p>Mas Gael havia sido treinado por Kael — que havia treinado sabendo exatamente que tipo de oponente o menino encontraria um dia. Não o tipo que mostra força, mas o tipo que economiza energia até o momento exato de usá-la toda de uma vez.</p>
+  <p>Lutaram em silêncio, exceto pelo som do aço e dos passos. A lareira apagada. A mesa de mapas virada. Os dois movendo-se ao redor um do outro como planetas em órbita inevitável, cada um esperando o momento que o outro não poderia prever.</p>
+  <div class="quote">Morvan errou na décima sétima troca. Apenas um centímetro — um desvio de peso para o lado errado por uma fração de segundo. Mas Gael estava esperando exatamente aquele centímetro.</div>
+  <p>A espada de Morvan caiu. O homem ficou de joelhos, olhando para o piso de pedra. Gael ficou sobre ele, a lâmina na garganta, sentindo o peso de seis anos, seis nomes, uma aldeia queimada e um pai de mãos enormes. Não houve hesitação. Apenas a decisão mais humana que um guerreiro pode tomar.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P19 -->
+<article class="page final" id="p19">
+  <p class="page-number">Página 19</p>
+  <h2 class="page-title">O Que a Vitória Custa</h2>
+  <div class="divider"></div>
+  <p class="first">A fortaleza de Korrn caiu antes do amanhecer. O exército de Morvan, sem seu líder, se fragmentou — algumas unidades renderam-se, outras fugiram para o norte, para o nada. Os portões foram abertos por dentro às três da manhã, e os quatro mil guerreiros da coalizão entraram num silêncio quase reverente, como quem entra num templo.</p>
+  <p>Gael deveria ter sentido alegria. Sentiu, por um momento — aquele lampejo quente que vem quando algo que você perseguiu por anos finalmente cede. Mas o lampejo durou pouco.</p>
+  <p>Porque quando desceu das escadas da torre leste, o primeiro rosto que procurou não estava onde deveria estar.</p>
+  <p>Soren o encontrou na entrada do corredor norte com uma expressão que Gael nunca havia visto nele antes — algo entre dor e a determinação de não ceder a essa dor. "Gael. É Sable."</p>
+  <p>O caminho até o pátio interno pareceu durar horas. Lá estava ela — deitada contra a parede de pedra, com Edric ajoelhado ao lado. Havia sido um arqueiro nos telhados, um que ninguém havia mapeado, um que havia disparado no escuro e acertado aquilo que Gael temia que qualquer inimigo algum dia acertasse.</p>
+  <div class="quote">Ele se ajoelhou ao lado dela. Sable abriu os olhos cor de âmbar e o olhou com aquela expressão ligeiramente irritada que ele havia aprendido a amar. "Você ganhou," ela disse. "Sim," respondeu ele — e a palavra soou como o que era: insuficiente.</div>
+  <p>Ela colocou a mão na dele. "Não fique aqui," disse ela. "Há mais pessoas que precisam de você." Uma pausa. Um sorriso fraco, mas real. "Volte inteiro."</p>
+  <p>Eram as palavras da mãe de Gael, repetidas por lábios que ele nunca imaginou que as diria. Ela fechou os olhos antes que o sol nascesse. E Gael ficou segurando aquela mão até que esfriou — da mesma forma que havia segurado a mão do pai, anos atrás, numa terra queimada chamada Verath.</p>
+  <p>Algumas perdas têm essa crueldade: a de espelhar outras perdas, como se o universo quisesse se certificar de que a dor chegou de verdade.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P20 -->
+<article class="page final" id="p20">
+  <p class="page-number">Página 20</p>
+  <h2 class="page-title">O Primeiro Dia Livre</h2>
+  <div class="divider"></div>
+  <p class="first">O sol nasceu sobre Korrn sem pedir permissão, como o sol sempre faz — sem saber e sem se importar com o que havia acontecido nas horas anteriores. Pintou de dourado as pedras negras da fortaleza, fez brilhar as armaduras dos guerreiros que ainda estavam de pé nos pátios, e derramou sua luz pela primeira vez sem ter ninguém que dissesse a ele a quem pertencia.</p>
+  <p>Eirath estava livre. O preço havia sido imenso — não apenas Sable, mas todos os que vieram antes dela, e antes deles, e antes desses. O preço de cada liberdade é sempre pago em antecipação por pessoas que muitas vezes não vivem para ver o resultado.</p>
+  <p>Gael ficou no pátio até que o sol estivesse bem alto. Soren ficou com ele, em silêncio, como o bom companheiro que havia se tornado. Edric também — sentado no chão com as costas na parede, o machado de batalha atravessado no colo, olhando para o céu com uma expressão que era ao mesmo tempo cansaço e paz.</p>
+  <div class="quote">"O que você vai fazer agora?" perguntou Soren. Gael pensou. Pensou em Verath, nos campos de trigo. Pensou em Kael. Pensou em Sable. "Vou voltar para casa. E depois vou ajudar a construir um mundo onde nenhuma criança de doze anos precise de um motivo para aprender a lutar."</div>
+  <p>Soren assentiu. Era a resposta certa — não heróica, não épica, mas verdadeira. E verdade, Gael havia aprendido, é sempre mais duradoura do que épico.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P21 -->
+<article class="page" id="p21">
+  <p class="page-number">Página 21</p>
+  <h2 class="page-title">A Estrada de Volta</h2>
+  <div class="divider"></div>
+  <p class="first">A estrada de volta para Verath levava doze dias a pé. Gael foi sozinho. Recusou escolta, recusou cavalo, recusou o título que o Conselho dos Reis havia votado a lhe dar — "Guardião de Eirath" —, que soava bonito demais para ser usado por alguém que ainda ouvia os nomes de seis amigos mortos toda vez que ficava quieto por tempo suficiente.</p>
+  <p>Caminhou com a espada nas costas e a capa com a lista de nomes costurada no forro. Nos doze dias, atravessou aldeias que haviam sido destruídas e estavam sendo reconstruídas, cidades que haviam sido sitiadas e agora respiravam com aquela gratidão estranha de quem não esquece o que é ser impedido de existir.</p>
+  <p>As pessoas reconheciam Gael Cinzeiro — não pela aparência, mas pelos olhos cinza-azulados que correspondiam à descrição que circulava de boca em boca. Em cada aldeia, alguém lhe oferecia comida, teto, agradecimento. Ele aceitava a comida. O agradecimento lhe parecia pertencer àqueles que não voltaram.</p>
+  <div class="quote">Numa noite, uma criança puxou sua manga e disse: "Você é o Cinzeiro?" Gael se abaixou até o nível dos olhos dela. "Fui." "Por que 'fui'?" "Porque guerreiros são o que são enquanto precisam ser. Depois são apenas pessoas." A criança considerou isso com seriedade. "Que bom. Prefiro pessoas."</div>
+  <p>Gael riu — de verdade, do tipo que vem do estômago e sobe sem pedir licença — pela primeira vez em muito tempo.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P22 -->
+<article class="page" id="p22">
+  <p class="page-number">Página 22</p>
+  <h2 class="page-title">O Menino que Voltou</h2>
+  <div class="divider"></div>
+  <p class="first">Verath estava diferente quando ele chegou. Não menor ou maior — diferente. Como um rosto familiar que o tempo foi tocando gentilmente sem que você perceba nas mudanças individuais, apenas no conjunto delas. A forja onde seu pai havia trabalhado havia sido reconstruída por outro ferreiro, e o barulho do martelo no metal saía pela janela aberta como uma memória com som.</p>
+  <p>Lyra estava na horta quando ele chegou. Desta vez ela correu — não muito, pois o joelho havia começado a reclamar dos anos, mas correu o suficiente para que ele entendesse. Ele a abraçou com cuidado, com medo de que a força do abraço comunique menos do que a gentileza.</p>
+  <div class="quote">"Chegou inteiro?" ela perguntou, sem soltar. "Quase," ele respondeu. "Quase é suficiente," ela repetiu. E ambos souberam que essa troca havia se tornado o idioma deles — a forma como diziam coisas maiores do que as palavras disponíveis.</div>
+  <p>Naquela noite, sentados na soleira de casa com o céu escuro acima cheio de estrelas, Lyra perguntou: "Você a amava?" Gael ficou quieto. "Sim." "Ela sabia?" Uma pausa mais longa. "Sim. Acho que sim." Lyra assentiu. "Então foi suficiente."</p>
+  <p>Era a mesma palavra. O vocabulário dos sobreviventes — não o vocabulário dos que têm tudo, mas o dos que aprenderam a medir o valor das coisas não pelo que sobra, mas pelo que permanece.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- P23 -->
+<article class="page" id="p23">
+  <p class="page-number">Página 23</p>
+  <h2 class="page-title">O que se Passa Adiante</h2>
+  <div class="divider"></div>
+  <p class="first">Nos anos que se seguiram, Gael não se tornou rei. Não governou. Não escreveu memórias nem deu discursos nos grandes salões. Ficou em Verath — ou perto de Verath —, porque liberdade recém-conquistada precisa de pessoas dispostas a defendê-la enquanto ainda está aprendendo a caminhar sozinha.</p>
+  <p>Mas o que fez com mais frequência foi treinar crianças. Não para a guerra — para o que vem antes da guerra e, se bem feito, evita que ela seja necessária: equilíbrio, confiança, o reconhecimento de que a força maior de qualquer pessoa não está nos músculos ou na lâmina, mas na capacidade de escolher quando e como usá-los.</p>
+  <p>Havia uma menina de nove anos chamada Rina que apareceu na porta da forja com uma determinação de cara que Gael reconheceu imediatamente como a mesma que havia visto no espelho aos doze anos. Ela disse que queria aprender. Ele disse que aprender doía. Ela disse que sabia. Ele disse que levava anos. Ela disse que tinha tempo.</p>
+  <div class="quote">Gael olhou para aquela criança de olhos escuros e joelhos ralados e sentiu algo que só conseguiu identificar depois — não alegria exatamente, mas continuidade. A sensação de que o que havia começado nele não terminaria nele.</div>
+  <p>"Certo," disse ele. "Começamos amanhã antes do sol." Rina assentiu com seriedade e foi embora. Gael ficou na porta da forja olhando para a estrada de terra onde ela havia desaparecido — e pensou em Kael, que devia estar em alguma pedra no meio do nada, exatamente assim, olhando para uma estrada onde um menino de doze anos havia desaparecido em direção a um futuro que nenhum dos dois havia conseguido prever completamente.</p>
+  <p>O círculo fecha. E recomeça.</p>
+  <div class="chapter-ornament">✦ ✦ ✦</div>
+</article>
+
+<!-- EPITÁFIO -->
+<section id="epitaph">
+  <svg class="epitaph-emblem" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 5 L90 25 L90 65 Q90 95 50 115 Q10 95 10 65 L10 25 Z" stroke="#c9a84c" stroke-width="2" fill="none"/>
+    <path d="M50 18 L78 33 L78 63 Q78 85 50 100 Q22 85 22 63 L22 33 Z" stroke="#c9a84c" stroke-width="1" fill="rgba(201,168,76,0.05)"/>
+    <line x1="50" y1="25" x2="50" y2="95" stroke="#c9a84c" stroke-width="1.5" opacity="0.6"/>
+    <line x1="25" y1="55" x2="75" y2="55" stroke="#c9a84c" stroke-width="1.5" opacity="0.6"/>
+  </svg>
+  <h3>— Gael Cinzeiro —</h3>
+  <div class="divider divider-blood"></div>
+  <blockquote>
+    "Não chorei quando ele foi embora.<br>
+    Chorei quando entendi que ele havia ficado —<br>
+    em cada pedaço livre de Eirath,<br>
+    em cada criança que aprendeu<br>
+    que o medo não combina<br>
+    com quem nasceu livre."
+  </blockquote>
+  <p class="attribution">
+    — Inscrição no memorial de Verath,<br>
+    gravada por Rina, a Guerreira,<br>
+    vinte anos após a queda de Korrn.
+  </p>
+  <div class="divider divider-blood"></div>
+  <p class="fim">F I M</p>
+</section>
+
+</body>
+</html>
